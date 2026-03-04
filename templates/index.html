@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Finder</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background: #f4f4f4;
+        }
+
+        input {
+            padding: 10px;
+            width: 400px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .result {
+            background: white;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>Faculty Semantic Search</h1>
+
+<input id="query" placeholder="Search research area..." />
+<button onclick="search()">Search</button>
+
+<div id="results"></div>
+
+<script>
+
+async function search() {
+
+    let query = document.getElementById("query").value
+
+    let response = await fetch(`/search?query=${query}`)
+
+    let data = await response.json()
+
+    let resultsDiv = document.getElementById("results")
+
+    resultsDiv.innerHTML = ""
+
+    data.results.forEach(f => {
+
+        resultsDiv.innerHTML += `
+        <div class="result">
+
+            <h3>${f["Name"]}</h3>
+
+            <p><b>Education:</b> ${f["Education"]}</p>
+
+            <p><b>Research:</b> ${f["Area of Research"]}</p>
+
+            <p><b>Email:</b> ${f["Mail-Id"]}</p>
+
+            <p><b>Contact:</b> ${f["Contact Number"]}</p>
+
+            <p><b>Similarity:</b> ${f["similarity_score"].toFixed(3)}</p>
+
+        </div>
+        `
+    })
+
+}
+
+</script>
+
+</body>
+</html>
